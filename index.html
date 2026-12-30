@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B192C" />
+  <meta name="description" content="Dinkar Properties & LIC — Trusted Real Estate Advisory (Flats, Plots, Commercial) and Authorized LIC Life Insurance Consultant. Call +91 94204 44113." />
+  <title>Dinkar Properties & LIC — Real Estate & Insurance Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-mid: #132844;
+      --navy-light: #1E3A5F;
+      --gold: #C89B3C;
+      --gold-bright: #E5BC64;
+      --gold-soft: #FDF6E7;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --text: #0F172A;
+      --text-sub: #475569;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --wa: #16A34A;
+      --wa-dark: #15803D;
+      --re: #059669;
+      --re-soft: #ECFDF5;
+      --lic: #D97706;
+      --lic-soft: #FFFBEB;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(11, 25, 44, 0.08);
+      --shadow-lg: 0 20px 45px rgba(11, 25, 44, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .serif {
+      font-family: "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(11, 25, 44, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 188, 100, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold-bright);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 188, 100, 0.35);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--gold-bright);
+      color: var(--navy);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(200, 155, 60, 0.3);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 74px;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(229, 188, 100, 0.25);
+      padding: 16px 20px 22px;
+      z-index: 95;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      color: #F1F5F9;
+      text-decoration: none;
+      padding: 11px 0;
+      font-size: 15px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      padding: 132px 0 90px;
+      background:
+        linear-gradient(120deg, rgba(11, 25, 44, 0.94) 0%, rgba(19, 40, 68, 0.84) 55%, rgba(11, 25, 44, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200, 155, 60, 0.16);
+      border: 1px solid rgba(229, 188, 100, 0.45);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 52px);
+      line-height: 1.16;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      color: var(--gold-bright);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: #CBD5E1;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--navy);
+      box-shadow: 0 8px 22px rgba(200, 155, 60, 0.35);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: #E2E8F0;
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Advisor Card */
+    .advisor-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 188, 100, 0.35);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .advisor-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 210px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1E3A5F, #0B192C);
+    }
+
+    .advisor-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .advisor-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(11, 25, 44, 0.88);
+      color: var(--gold-bright);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(229, 188, 100, 0.4);
+    }
+
+    .advisor-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .advisor-card p {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-bottom: 16px;
+    }
+
+    .advisor-contact-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 25, 44, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .advisor-phone {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    /* ================= STATS STRIP ================= */
+    .stats-strip {
+      margin-top: -42px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-box {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-num span {
+      color: var(--gold);
+    }
+
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 78px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      color: var(--navy);
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      color: var(--text-sub);
+    }
+
+    /* ================= DUAL SERVICES ================= */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-img {
+      height: 220px;
+      position: relative;
+      background: var(--navy);
+    }
+
+    .pillar-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pillar-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pill-re { background: var(--re); }
+    .pill-lic { background: var(--lic); }
+
+    .pillar-body {
+      padding: 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-body h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .pillar-body > p {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .check-list li {
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: #9A6B13;
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-body .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* ================= PROPERTIES SHOWCASE ================= */
+    .bg-soft {
+      background: #EEF2F7;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .prop-card {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .prop-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .prop-img {
+      height: 205px;
+      position: relative;
+      background: linear-gradient(135deg, #1E3A5F, #0B192C);
+    }
+
+    .prop-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prop-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 25, 44, 0.88);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .prop-price {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: #fff;
+      color: var(--navy);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .prop-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prop-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .prop-loc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .prop-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .prop-specs span {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-sub);
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .prop-body .btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    /* ================= LIC PLANS ================= */
+    .lic-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lic-card::top {
+      height: 4px;
+    }
+
+    .lic-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+    }
+
+    .lic-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--lic-soft);
+      color: #B45309;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .lic-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .lic-card > p {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .lic-points {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .lic-card .btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    /* ================= CALCULATORS ================= */
+    .calc-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #fff;
+    }
+
+    .calc-section .section-head h2 { color: #fff; }
+    .calc-section .section-head p { color: #CBD5E1; }
+
+    .calc-shell {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 22px;
+      padding: 28px;
+      max-width: 880px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .calc-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-alt);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .calc-tab {
+      padding: 11px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .calc-tab.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .slider-group {
+      margin-bottom: 18px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .slider-val {
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .calc-result-box {
+      background: linear-gradient(145deg, var(--navy), var(--navy-light));
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .calc-result-lbl {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .calc-result-big {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 6px 0 14px;
+    }
+
+    .calc-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+
+    .calc-breakdown strong {
+      display: block;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    /* ================= WHY CHOOSE & TESTIMONIALS ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .feat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: #9A6B13;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .feat-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .feat-card p {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stars {
+      color: #F59E0B;
+      font-size: 15px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .testi-text {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .testi-role {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ================= CONTACT / INQUIRY ================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-info-card {
+      background: linear-gradient(145deg, var(--navy), var(--navy-light));
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-info-card h3 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .contact-info-card > p {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .contact-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(229, 188, 100, 0.18);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item small {
+      display: block;
+      color: #94A3B8;
+      font-size: 11.5px;
+    }
+
+    .contact-item strong, .contact-item a {
+      color: #fff;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 30px 26px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--navy);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #07111F;
+      color: #94A3B8;
+      padding: 50px 0 90px;
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+    }
+
+    footer h4 {
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    footer a {
+      color: #94A3B8;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    footer a:hover {
+      color: var(--gold-bright);
+    }
+
+    .disclaimer {
+      font-size: 11.5px;
+      color: #64748B;
+      line-height: 1.5;
+    }
+
+    /* ================= FLOATING MOBILE BAR & WA ================= */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 90;
+      background: var(--wa);
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.42);
+      text-decoration: none;
+    }
+
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -4px 16px rgba(11, 25, 44, 0.1);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-grid, .dual-grid, .calc-grid, .contact-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-box { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 104px 0 74px; }
+      .cards-grid, .features-grid, .form-row { grid-template-columns: 1fr; }
+      .calc-shell { padding: 20px 16px; }
+      .wa-float { display: none; }
+      .mobile-sticky-bar { display: grid; }
+      .brand-title { font-size: 14.5px; }
+      .lang-btn { padding: 4px 6px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <svg viewBox="0 0 44 44" width="38" height="38" fill="none" style="flex-shrink:0;">
+          <path d="M6 20L22 7L38 20" stroke="#E5BC64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 18V35H33V18" stroke="#E5BC64" stroke-width="2.6" stroke-linejoin="round"/>
+          <text x="22" y="31" text-anchor="middle" fill="#E5BC64" font-size="16" font-weight="800" font-family="sans-serif">D</text>
+        </svg>
+        <div>
+          <span class="brand-title" data-i18n="brandName">Dinkar Properties & LIC</span>
+          <span class="brand-sub" data-i18n="brandSub">Real Estate & Life Insurance</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services" data-i18n="navServices">Services</a></li>
+        <li><a href="#properties" data-i18n="navProps">Properties</a></li>
+        <li><a href="#lic" data-i18n="navLic">LIC Plans</a></li>
+        <li><a href="#calculator" data-i18n="navCalc">Calculator</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-mr" onclick="setLang('mr')">मराठी</button>
+          <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+        </div>
+        <a href="tel:+919420444113" class="nav-cta">
+          📞 +91 94204 44113
+        </a>
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="toggleMobileMenu()" data-i18n="navServices">Services</a>
+    <a href="#properties" onclick="toggleMobileMenu()" data-i18n="navProps">Properties</a>
+    <a href="#lic" onclick="toggleMobileMenu()" data-i18n="navLic">LIC Plans</a>
+    <a href="#calculator" onclick="toggleMobileMenu()" data-i18n="navCalc">Calculator</a>
+    <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navContact">Contact</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge" data-i18n="heroBadge">★ Trusted Property & Authorized LIC Advisor</div>
+        <h1 data-i18n="heroTitle">Find Your Dream Home & <span>Secure Your Family's Future</span></h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          One trusted advisor for verified 1BHK/2BHK/3BHK flats, residential plots, commercial spaces, and tailored LIC life insurance, child education & retirement plans.
+        </p>
+        <div class="hero-btns">
+          <a href="#properties" class="btn btn-gold" data-i18n="ctaProps">Explore Properties</a>
+          <a href="#lic" class="btn btn-outline" data-i18n="ctaLic">Explore LIC Plans</a>
+          <a id="heroWaBtn" href="https://wa.me/919420444113" target="_blank" class="btn btn-wa" data-i18n="ctaWa">WhatsApp Consultation</a>
+        </div>
+        <div class="hero-trust">
+          <span data-i18n="trust1">✓ Verified Legal Properties</span>
+          <span data-i18n="trust2">✓ 100% LIC Claim & Renewal Support</span>
+          <span data-i18n="trust3">✓ Free Home Loan Guidance</span>
+        </div>
+      </div>
+
+      <div class="advisor-card">
+        <div class="advisor-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Property and Financial Advisory" onerror="this.style.display='none'" />
+          <div class="advisor-tag" data-i18n="advisorTag">Personal Doorstep Service</div>
+        </div>
+        <h3 data-i18n="advisorName">Dinkar — Property & LIC Consultant</h3>
+        <p data-i18n="advisorSub">Honest guidance for buying/selling properties and securing lifelong financial protection with LIC of India.</p>
+        <div class="advisor-contact-box">
+          <div>
+            <small style="color:#94A3B8;display:block;font-size:11px;" data-i18n="directCall">Direct Call / WhatsApp</small>
+            <a href="tel:+919420444113" class="advisor-phone">+91 94204 44113</a>
+          </div>
+          <a href="#contact" class="btn btn-gold" style="padding:8px 14px;font-size:12px;" data-i18n="bookFree">Book Free Call</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-box">
+        <div>
+          <div class="stat-num">500<span>+</span></div>
+          <div class="stat-lbl" data-i18n="stat1">Happy Families Served</div>
+        </div>
+        <div>
+          <div class="stat-num">150<span>+</span></div>
+          <div class="stat-lbl" data-i18n="stat2">Properties Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-lbl" data-i18n="stat3">Claim & Paperwork Support</div>
+        </div>
+        <div>
+          <div class="stat-num">24<span>×7</span></div>
+          <div class="stat-lbl" data-i18n="stat4">WhatsApp Assistance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUAL SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="srvEyebrow">Two Pillars of Wealth & Security</span>
+        <h2 data-i18n="srvTitle">Complete Real Estate & LIC Solutions Under One Roof</h2>
+        <p data-i18n="srvDesc">Whether you are buying your first flat, investing in a plot, or planning your child's future with LIC — get transparent, end-to-end support.</p>
+      </div>
+
+      <div class="dual-grid">
+        <!-- Real Estate Pillar -->
+        <div class="pillar-card">
+          <div class="pillar-img">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80" alt="Luxury Residential Properties" onerror="this.style.display='none'" />
+            <span class="pillar-pill pill-re" data-i18n="pillRe">Real Estate Advisory</span>
+          </div>
+          <div class="pillar-body">
+            <h3 data-i18n="rePillarTitle">Flats, Plots & Commercial Properties</h3>
+            <p data-i18n="rePillarDesc">Verified residential and commercial options matched to your budget, location preference, and investment goals.</p>
+            <ul class="check-list">
+              <li data-i18n="reLi1">1BHK, 2BHK & 3BHK Ready & Under-Construction Flats</li>
+              <li data-i18n="reLi2">Clear-Title NA Plots, Row Houses & Independent Villas</li>
+              <li data-i18n="reLi3">Shops, Offices & High-Return Rental Investments</li>
+              <li data-i18n="reLi4">Site Visits, Price Negotiation & Bank Home Loan Support</li>
+            </ul>
+            <a href="#properties" class="btn btn-navy" data-i18n="rePillarBtn">View Featured Properties →</a>
+          </div>
+        </div>
+
+        <!-- LIC Pillar -->
+        <div class="pillar-card">
+          <div class="pillar-img">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80" alt="Happy Family Financial Protection" onerror="this.style.display='none'" />
+            <span class="pillar-pill pill-lic" data-i18n="pillLic">LIC Life Insurance</span>
+          </div>
+          <div class="pillar-body">
+            <h3 data-i18n="licPillarTitle">LIC Policies, Renewals & Claim Care</h3>
+            <p data-i18n="licPillarDesc">Guaranteed savings, lifelong protection, tax benefits under Section 80C, and prompt doorstep servicing for every policyholder.</p>
+            <ul class="check-list">
+              <li data-i18n="licLi1">Endowment, Money-Back & Whole-Life LIC Plans</li>
+              <li data-i18n="licLi2">Child Higher Education, Marriage & Retirement Pensions</li>
+              <li data-i18n="licLi3">High-Cover Term Insurance & Tax-Saving Investments</li>
+              <li data-i18n="licLi4">Lapsed Policy Revival, Nomination, Loan & Claim Settlement</li>
+            </ul>
+            <a href="#lic" class="btn btn-gold" data-i18n="licPillarBtn">Explore Popular LIC Plans →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROPERTIES -->
+  <section id="properties" class="bg-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="propEyebrow">Featured Real Estate</span>
+        <h2 data-i18n="propTitle">Handpicked Flats, Plots & Commercial Spaces</h2>
+        <p data-i18n="propDesc">Book a free guided site visit directly on WhatsApp. Custom options available for every budget.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProps('all', this)" data-i18n="pfAll">All Properties</button>
+        <button class="filter-btn" onclick="filterProps('flat', this)" data-i18n="pfFlat">Flats (2BHK/3BHK)</button>
+        <button class="filter-btn" onclick="filterProps('plot', this)" data-i18n="pfPlot">Plots & Villas</button>
+        <button class="filter-btn" onclick="filterProps('commercial', this)" data-i18n="pfComm">Commercial</button>
+      </div>
+
+      <div class="cards-grid" id="propertiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- POPULAR LIC PLANS -->
+  <section id="lic">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="licEyebrow">LIC of India Plans</span>
+        <h2 data-i18n="licTitle">Best-Selling LIC Insurance & Savings Plans</h2>
+        <p data-i18n="licDesc">Get a free personalized benefit illustration based on your age, income, and family goals.</p>
+      </div>
+
+      <div class="cards-grid" id="licGrid"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CALCULATORS -->
+  <section id="calculator" class="calc-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="calcEyebrow">Smart Planning Tools</span>
+        <h2 data-i18n="calcTitle">Home Loan EMI & Savings Estimator</h2>
+        <p data-i18n="calcDesc">Estimate your monthly home loan EMI or monthly LIC savings goal in seconds and request an exact plan on WhatsApp.</p>
+      </div>
+
+      <div class="calc-shell">
+        <div class="calc-tabs">
+          <button class="calc-tab active" id="ctab-emi" onclick="switchCalc('emi')" data-i18n="ctabEmi">Home Loan EMI</button>
+          <button class="calc-tab" id="ctab-lic" onclick="switchCalc('lic')" data-i18n="ctabLic">LIC Goal Estimator</button>
+        </div>
+
+        <!-- EMI CALCULATOR -->
+        <div id="calc-emi" class="calc-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span data-i18n="emiLoanAmt">Loan Amount</span>
+                <span class="slider-val" id="emiAmtVal">₹40 Lakh</span>
+              </div>
+              <input type="range" id="emiAmt" min="5" max="200" step="1" value="40" oninput="calcEMI()" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span data-i18n="emiRate">Interest Rate (% p.a.)</span>
+                <span class="slider-val" id="emiRateVal">8.5%</span>
+              </div>
+              <input type="range" id="emiRate" min="6.5" max="13" step="0.1" value="8.5" oninput="calcEMI()" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span data-i18n="emiTenure">Loan Tenure (Years)</span>
+                <span class="slider-val" id="emiYearsVal">20 Years</span>
+              </div>
+              <input type="range" id="emiYears" min="5" max="30" step="1" value="20" oninput="calcEMI()" />
+            </div>
+          </div>
+
+          <div class="calc-result-box">
+            <div class="calc-result-lbl" data-i18n="emiMonthly">Estimated Monthly EMI</div>
+            <div class="calc-result-big" id="emiMonthlyVal">₹34,713</div>
+            <div class="calc-breakdown">
+              <div><span data-i18n="emiPrincipal">Principal</span><strong id="emiPrincipalVal">₹40,00,000</strong></div>
+              <div><span data-i18n="emiInterest">Total Interest</span><strong id="emiInterestVal">₹43,31,103</strong></div>
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="sendEmiToWA()" data-i18n="emiBtnWa">Get Best Loan & Flat Options</button>
+          </div>
+        </div>
+
+        <!-- LIC SAVINGS ESTIMATOR -->
+        <div id="calc-lic" class="calc-grid" style="display:none;">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span data-i18n="licMonthlySave">Monthly Savings Budget</span>
+                <span class="slider-val" id="licSaveVal">₹5,000 / mo</span>
+              </div>
+              <input type="range" id="licSave" min="1000" max="50000" step="500" value="5000" oninput="calcLIC()" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span data-i18n="licTerm">Policy Term (Years)</span>
+                <span class="slider-val" id="licTermVal">20 Years</span>
+              </div>
+              <input type="range" id="licTerm" min="10" max="30" step="1" value="20" oninput="calcLIC()" />
+            </div>
+            <p style="font-size:12px;color:var(--muted);" data-i18n="licCalcNote">
+              *Indicative estimate for planning. Actual maturity depends on chosen LIC plan, age, and declared bonuses.
+            </p>
+          </div>
+
+          <div class="calc-result-box">
+            <div class="calc-result-lbl" data-i18n="licEstCorpus">Indicative Maturity Value</div>
+            <div class="calc-result-big" id="licMaturityVal">₹22.5 Lakh</div>
+            <div class="calc-breakdown">
+              <div><span data-i18n="licTotalPaid">Total Deposit</span><strong id="licDepositVal">₹12,00,000</strong></div>
+              <div><span data-i18n="licEstBonus">Indicative Gain</span><strong id="licGainVal">₹10,50,000</strong></div>
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="sendLicCalcToWA()" data-i18n="licBtnWa">Get Official LIC Chart on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE DINKAR -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="whyEyebrow">Why Clients Trust Us</span>
+        <h2 data-i18n="whyTitle">Transparent Advice. Lifelong Service.</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">🏛️</div>
+          <h3 data-i18n="w1Title">100% Verified Deals</h3>
+          <p data-i18n="w1Desc">Clear-title properties with complete documentation check and zero hidden surprises.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🛡️</div>
+          <h3 data-i18n="w2Title">Doorstep LIC Support</h3>
+          <p data-i18n="w2Desc">Timely premium reminders, policy revival, nominee updates, and dedicated claim settlement.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🤝</div>
+          <h3 data-i18n="w3Title">Honest Negotiation</h3>
+          <p data-i18n="w3Desc">Direct builder & owner connects to secure the right price and best payment plan.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📱</div>
+          <h3 data-i18n="w4Title">Always Reachable</h3>
+          <p data-i18n="w4Desc">Quick response on call or WhatsApp in Marathi, Hindi, and English whenever you need help.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="testiEyebrow">Client Stories</span>
+        <h2 data-i18n="testiTitle">What Our Clients Say</h2>
+      </div>
+      <div class="cards-grid" id="testiGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT / INQUIRY SECTION -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div>
+            <span class="eyebrow" style="background:rgba(229,188,100,0.18);color:var(--gold-bright);" data-i18n="cntEyebrow">Get In Touch</span>
+            <h3 data-i18n="cntTitle">Schedule a Free Consultation with Dinkar</h3>
+            <p data-i18n="cntDesc">Looking for a flat, plot, or the right LIC plan for your family? Call directly or send your requirement on WhatsApp.</p>
+
+            <div class="contact-item">
+              <div class="contact-ico">📞</div>
+              <div>
+                <small data-i18n="cntPhoneLbl">Call / WhatsApp</small>
+                <a href="tel:+919420444113">+91 94204 44113</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-ico">🕒</div>
+              <div>
+                <small data-i18n="cntHoursLbl">Consultation Hours</small>
+                <strong data-i18n="cntHoursVal">Mon – Sun: 9:00 AM – 8:30 PM</strong>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-ico">🗣️</div>
+              <div>
+                <small data-i18n="cntLangLbl">Languages Spoken</small>
+                <strong>मराठी • हिंदी • English</strong>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/919420444113" target="_blank" class="btn btn-wa" style="width:100%;margin-top:16px;" data-i18n="cntWaDirect">Chat Directly on WhatsApp</a>
+        </div>
+
+        <div class="form-card">
+          <h3 style="font-size:21px;color:var(--navy);margin-bottom:6px;" data-i18n="formTitle">Send Your Requirement</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:20px;" data-i18n="formSub">Fill this quick form — it will open WhatsApp with your details ready to send to Dinkar.</p>
+
+          <form onsubmit="submitInquiry(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="fNameLbl">Your Name *</label>
+                <input type="text" id="qName" required placeholder="e.g., Rajesh Patil" />
+              </div>
+              <div class="form-group">
+                <label data-i18n="fPhoneLbl">Mobile Number *</label>
+                <input type="tel" id="qPhone" required placeholder="10-digit mobile" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="fServiceLbl">Looking For *</label>
+                <select id="qService">
+                  <option value="Buy / Sell Flat or Property">Buy / Sell Flat or Property</option>
+                  <option value="Residential Plot / Commercial">Residential Plot / Commercial</option>
+                  <option value="New LIC Policy / Child Plan">New LIC Policy / Child Plan</option>
+                  <option value="LIC Renewal / Revival / Claim">LIC Renewal / Revival / Claim</option>
+                  <option value="Both Real Estate & LIC">Both Real Estate & LIC</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="fBudgetLbl">Budget / Monthly Saving</label>
+                <input type="text" id="qBudget" placeholder="e.g., 50 Lakh / ₹5,000 pm" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="fMsgLbl">Message / Preferred Location</label>
+              <textarea id="qMsg" rows="3" placeholder="Share preferred area, flat size, or LIC plan interest..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width:100%;" data-i18n="fSubmitBtn">Send Inquiry on WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-i18n="brandName">Dinkar Properties & LIC</h4>
+          <p style="margin-bottom:12px;" data-i18n="footerDesc">Trusted partner for residential & commercial real estate deals and authorized LIC life insurance advisory.</p>
+          <a href="tel:+919420444113" style="color:var(--gold-bright);font-weight:700;">📞 +91 94204 44113</a>
+        </div>
+        <div>
+          <h4 data-i18n="footerLinks">Quick Links</h4>
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#properties" data-i18n="navProps">Properties</a>
+          <a href="#lic" data-i18n="navLic">LIC Plans</a>
+          <a href="#calculator" data-i18n="navCalc">Calculator</a>
+        </div>
+        <div>
+          <h4 data-i18n="footerSrv">Core Services</h4>
+          <a href="#properties">2BHK / 3BHK Flats</a>
+          <a href="#properties">NA Plots & Villas</a>
+          <a href="#lic">LIC Jeevan Anand & Labh</a>
+          <a href="#lic">Policy Revival & Claims</a>
+        </div>
+      </div>
+      <p class="disclaimer" data-i18n="disclaimer">
+        © 2026 Dinkar Properties & LIC. Insurance is the subject matter of solicitation. LIC plan benefits are subject to policy terms & conditions of Life Insurance Corporation of India. Property availability and prices are subject to change; please verify all documents prior to transaction.
+      </p>
+    </div>
+  </footer>
+
+  <!-- DESKTOP FLOATING WHATSAPP -->
+  <a href="https://wa.me/919420444113" target="_blank" class="wa-float" aria-label="WhatsApp Dinkar">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </a>
+
+  <!-- MOBILE STICKY CALL / WHATSAPP BAR -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:+919420444113" class="btn btn-navy" style="padding:11px;font-size:13px;" data-i18n="mobCall">📞 Call Dinkar</a>
+    <a href="https://wa.me/919420444113" target="_blank" class="btn btn-wa" style="padding:11px;font-size:13px;" data-i18n="mobWa">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    const PHONE_WA = "919420444113";
+    let currentLang = "en";
+    let currentPropFilter = "all";
+
+    const PROPERTIES = [
+      {
+        cat: "flat",
+        img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+        price: "₹68 Lakh*",
+        en: { badge: "Ready to Move", title: "Spacious 3BHK Luxury Flat", loc: "Prime Residential Township", specs: ["1450 Sq.ft", "East Facing", "Covered Parking", "Lift & Security"] },
+        mr: { badge: "रेडी टू मूव्ह", title: "प्रशस्त 3BHK लक्झरी फ्लॅट", loc: "प्राईम रेसिडेन्शियल टाऊनशिप", specs: ["१४५० चौ.फूट", "पूर्वाभिमुख", "कव्हर्ड पार्किंग", "लिफ्ट व सुरक्षा"] },
+        hi: { badge: "रेडी टू मूव", title: "स्पेशियस 3BHK लग्ज़री फ्लैट", loc: "प्राइम रेजिडेंशियल टाउनशिप", specs: ["1450 वर्ग फुट", "पूर्व मुखी", "कवर्ड पार्किंग", "लिफ्ट व सिक्योरिटी"] }
+      },
+      {
+        cat: "flat",
+        img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+        price: "₹46 Lakh*",
+        en: { badge: "Best Value", title: "Modern 2BHK Family Apartment", loc: "Near School, Hospital & Main Road", specs: ["1050 Sq.ft", "2 Balconies", "Bank Loan Approved", "Gated Society"] },
+        mr: { badge: "बेस्ट व्हॅल्यू", title: "मॉडर्न 2BHK फॅमिली अपार्टमेंट", loc: "शाळा, हॉस्पिटल व मुख्य रस्त्याजवळ", specs: ["१०५० चौ.फूट", "२ बाल्कनी", "बँक लोन मंजूर", "गेटेड सोसायटी"] },
+        hi: { badge: "बेस्ट वैल्यू", title: "मॉडर्न 2BHK फैमिली अपार्टमेंट", loc: "स्कूल, हॉस्पिटल व मेन रोड के पास", specs: ["1050 वर्ग फुट", "2 बालकनी", "बैंक लोन अप्रूव्ड", "गेटेड सोसायटी"] }
+      },
+      {
+        cat: "plot",
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+        price: "₹28 Lakh*",
+        en: { badge: "NA Sanctioned", title: "Clear-Title Residential NA Plot", loc: "Fast-Growing Highway Corridor", specs: ["1500 Sq.ft", "30 ft Concrete Road", "Water & Electricity", "Immediate Registry"] },
+        mr: { badge: "NA मंजूर", title: "क्लियर टायटल रेसिडेन्शियल NA प्लॉट", loc: "वेगाने विकसित होणारा हायवे परिसर", specs: ["१५०० चौ.फूट", "३० फूट सिमेंट रस्ता", "पाणी व वीज", "तात्काळ रजिस्ट्री"] },
+        hi: { badge: "NA स्वीकृत", title: "क्लियर-टाइटल रेजिडेंशियल NA प्लॉट", loc: "तेजी से विकसित होता हाईवे क्षेत्र", specs: ["1500 वर्ग फुट", "30 फीट पक्की सड़क", "पानी व बिजली", "तुरंत रजिस्ट्री"] }
+      },
+      {
+        cat: "commercial",
+        img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+        price: "₹35 Lakh*",
+        en: { badge: "High Rental Yield", title: "Road-Facing Commercial Shop / Office", loc: "Prime Market Chowk", specs: ["420 Sq.ft", "Ground Floor", "High Footfall", "Ideal for Clinic/Shop"] },
+        mr: { badge: "उत्तम भाडे उत्पन्न", title: "रोड-फेसिंग कमर्शियल शॉप / ऑफिस", loc: "मुख्य मार्केट चौक", specs: ["४२० चौ.फूट", "तळमजला", "जास्त गर्दीचे ठिकाण", "दुकान/क्लिनिकसाठी उत्तम"] },
+        hi: { badge: "अच्छी किराया आय", title: "रोड-फेसिंग कमर्शियल शॉप / ऑफिस", loc: "मेन मार्केट चौक", specs: ["420 वर्ग फुट", "ग्राउंड फ्लोर", "हाई फुटफॉल", "शॉप/क्लिनिक के लिए उत्तम"] }
+      }
+    ];
+
+    const LIC_PLANS = [
+      {
+        en: { tag: "Whole Life + Savings", title: "LIC Jeevan Anand (Plan 915)", desc: "Lifelong financial protection plus lump-sum maturity payout with bonuses.", pts: ["✓ Maturity amount + accrued bonuses", "✓ Free life cover continues even after maturity", "✓ Tax benefit under Section 80C & 10(10D)"] },
+        mr: { tag: "आजीवन संरक्षण + बचत", title: "LIC जीवन आनंद (प्लॅन ९१५)", desc: "बोनससह मुदतपूर्ती रक्कम आणि त्यानंतरही आजीवन विमा संरक्षण.", pts: ["✓ मुदतपूर्तीनंतर एकरकमी रक्कम + बोनस", "✓ मॅच्युरिटीनंतरही आजीवन मोफत विमा कव्हर", "✓ कलम 80C आणि 10(10D) अंतर्गत कर सवलत"] },
+        hi: { tag: "आजीवन सुरक्षा + बचत", title: "LIC जीवन आनंद (प्लान 915)", desc: "बोनस के साथ मैच्योरिटी राशि और उसके बाद भी आजीवन बीमा सुरक्षा।", pts: ["✓ मैच्योरिटी पर एकमुश्त राशि + बोनस", "✓ मैच्योरिटी के बाद भी मुफ्त लाइफ कवर", "✓ धारा 80C व 10(10D) के तहत टैक्स बचत"] }
+      },
+      {
+        en: { tag: "Limited Premium", title: "LIC Jeevan Labh (Plan 936)", desc: "Pay premiums for fewer years and enjoy high guaranteed returns at maturity.", pts: ["✓ Limited pay (10, 15, or 16 years)", "✓ Ideal for wealth creation & family goals", "✓ Loan facility available for emergencies"] },
+        mr: { tag: "मर्यादित प्रीमियम", title: "LIC जीवन लाभ (प्लॅन ९३६)", desc: "कमी वर्षे प्रीमियम भरा आणि मुदतपूर्तीला मोठा परतावा मिळवा.", pts: ["✓ फक्त १०, १५ किंवा १६ वर्षे प्रीमियम", "✓ संपत्ती निर्मिती व कौटुंबिक उद्दिष्टांसाठी उत्तम", "✓ अडचणीच्या वेळी पॉलिसीवर कर्ज सुविधा"] },
+        hi: { tag: "सीमित प्रीमियम", title: "LIC जीवन लाभ (प्लान 936)", desc: "कम वर्षों तक प्रीमियम भरें और मैच्योरिटी पर उच्च रिटर्न प्राप्त करें।", pts: ["✓ सीमित भुगतान (10, 15 या 16 वर्ष)", "✓ वेल्थ क्रिएशन व पारिवारिक लक्ष्यों हेतु उत्तम", "✓ जरूरत पर पॉलिसी लोन की सुविधा"] }
+      },
+      {
+        en: { tag: "Guaranteed Income", title: "LIC Jeevan Utsav (Plan 871)", desc: "Whole-life plan offering 10% guaranteed annual income for life after premium term.", pts: ["✓ Guaranteed 10% of Sum Assured every year", "✓ Flexi income option with 5.5% compounding", "✓ Lifelong risk cover up to age 100"] },
+        mr: { tag: "हमी वार्षिक उत्पन्न", title: "LIC जीवन उत्सव (प्लॅन ८७१)", desc: "प्रीमियम कालावधीनंतर दरवर्षी १०% हमी आजीवन उत्पन्न देणारा प्लॅन.", pts: ["✓ दरवर्षी विमा रकमेच्या १०% निश्चित उत्पन्न", "✓ ५.५% चक्रवाढ व्याजासह फ्लेक्सी इन्कम पर्याय", "✓ वयाच्या १०० वर्षांपर्यंत आजीवन संरक्षण"] },
+        hi: { tag: "गारंटीड वार्षिक आय", title: "LIC जीवन उत्सव (प्लान 871)", desc: "प्रीमियम अवधि के बाद आजीवन 10% गारंटीड वार्षिक आय देने वाला प्लान।", pts: ["✓ हर साल सम एश्योर्ड का 10% पक्का रिटर्न", "✓ 5.5% कंपाउंडिंग के साथ फ्लेक्सी इनकम विकल्प", "✓ 100 वर्ष की आयु तक आजीवन सुरक्षा"] }
+      },
+      {
+        en: { tag: "Child Future", title: "LIC Amritbaal (Child Plan)", desc: "Build a guaranteed education & career corpus for your child with premium waiver option.", pts: ["✓ Guaranteed additions of ₹80 per ₹1000 SA", "✓ Flexible maturity age (18 to 25 years)", "✓ Optional Premium Waiver Benefit rider"] },
+        mr: { tag: "मुलांचे भविष्य", title: "LIC अमृतबाल (चाइल्ड प्लॅन)", desc: "मुलांच्या उच्च शिक्षणासाठी व करिअरसाठी खात्रीशीर निधी उभारा.", pts: ["✓ प्रति ₹१००० विम्यावर ₹८० गॅरंटीड ॲडिशन", "✓ १८ ते २५ वर्षे वयात मॅच्युरिटीचा पर्याय", "✓ प्रीमियम वेव्हर बेनिफिट रायडर उपलब्ध"] },
+        hi: { tag: "बच्चों का भविष्य", title: "LIC अमृतबाल (चाइल्ड प्लान)", desc: "बच्चों की उच्च शिक्षा और करियर के लिए गारंटीड फंड तैयार करें।", pts: ["✓ प्रति ₹1000 सम एश्योर्ड पर ₹80 गारंटीड एडिशन", "✓ 18 से 25 वर्ष की आयु में मैच्योरिटी विकल्प", "✓ प्रीमियम वेवर बेनिफिट राइडर उपलब्ध"] }
+      },
+      {
+        en: { tag: "Pure Protection", title: "LIC Jeevan Amar / Term Plan", desc: "High life cover (₹50 Lakh to ₹2 Crore+) at very affordable annual premiums.", pts: ["✓ Complete income protection for family", "✓ Special lower rates for non-smokers & women", "✓ Lump-sum or monthly installment payout"] },
+        mr: { tag: "उच्च जीवन विमा", title: "LIC जीवन अमर / टर्म प्लॅन", desc: "अत्यंत कमी प्रीमियममध्ये ₹५० लाख ते ₹२ कोटी+ पर्यंत मोठे संरक्षण.", pts: ["✓ कुटुंबासाठी संपूर्ण आर्थिक सुरक्षा कवच", "✓ महिला व नॉन-स्मोकर्ससाठी विशेष कमी दर", "✓ एकरकमी किंवा मासिक हप्त्यात क्लेम पर्याय"] },
+        hi: { tag: "हाई लाइफ कवर", title: "LIC जीवन अमर / टर्म प्लान", desc: "बेहद किफायती प्रीमियम में ₹50 लाख से ₹2 करोड़+ का सुरक्षा कवच।", pts: ["✓ परिवार की आय की पूरी सुरक्षा", "✓ महिलाओं व नॉन-स्मोकर्स के लिए विशेष दरें", "✓ एकमुश्त या मासिक किस्त भुगतान विकल्प"] }
+      },
+      {
+        en: { tag: "Policy Servicing", title: "Revival, Maturity & Claim Support", desc: "Already have LIC policies? Get hassle-free servicing, revival, and renewal reminders.", pts: ["✓ Lapsed policy revival & address/nominee update", "✓ Free policy portfolio review for your family", "✓ Dedicated assistance for maturity & death claims"] },
+        mr: { tag: "पॉलिसी सर्व्हिसिंग", title: "पॉलिसी पुनरुज्जीवन व क्लेम सहाय्य", desc: "आधीच LIC पॉलिसी आहेत? रिन्यूअल, बंद पॉलिसी चालू करणे व क्लेमसाठी मदत मिळवा.", pts: ["✓ बंद पॉलिसी पुन्हा चालू करणे व नॉमिनी बदल", "✓ संपूर्ण कुटुंबाच्या पॉलिसी पोर्टफोलिओचे मोफत परीक्षण", "✓ मॅच्युरिटी आणि क्लेम सेटलमेंटसाठी पूर्ण सहकार्य"] },
+        hi: { tag: "पॉलिसी सर्विसिंग", title: "पॉलिसी रिवाइवल व क्लेम सहायता", desc: "पहले से LIC पॉलिसी है? बंद पॉलिसी चालू करवाएं और समय पर रिन्यूअल सेवा पाएं।", pts: ["✓ बंद पॉलिसी का रिवाइवल व नॉमिनी अपडेट", "✓ परिवार के सभी पॉलिसी का मुफ्त रिव्यू", "✓ मैच्योरिटी व क्लेम सेटलमेंट में पूरा सहयोग"] }
+      }
+    ];
+
+    const TESTIMONIALS = [
+      {
+        en: { text: "Dinkar ji helped us find a clear-title 2BHK flat within our budget and handled the bank loan process smoothly. Very honest and transparent.", author: "Amit Deshmukh", role: "2BHK Flat Buyer" },
+        mr: { text: "दिनकर सरांनी आमच्या बजेटमध्ये क्लियर-टायटल 2BHK फ्लॅट शोधून दिला आणि बँक लोनची प्रक्रियाही सहज पूर्ण करून दिली. अत्यंत प्रामाणिक सल्ला!", author: "अमित देशमुख", role: "2BHK फ्लॅट खरेदीदार" },
+        hi: { text: "दिनकर जी ने हमारे बजट में क्लियर-टाइटल 2BHK फ्लैट दिलाया और बैंक लोन की पूरी प्रक्रिया आसानी से करवाई। बेहद ईमानदार सलाहकार!", author: "अमित देशमुख", role: "2BHK फ्लैट खरीदार" }
+      },
+      {
+        en: { text: "We took LIC Jeevan Anand and Child plans for our family through Dinkar. He sends timely WhatsApp reminders and handles all paperwork at our doorstep.", author: "Sneha Kulkarni", role: "LIC Policyholder" },
+        mr: { text: "आम्ही कुटुंबासाठी LIC जीवन आनंद आणि चाइल्ड प्लॅन दिनकर सरांकडून घेतले. ते वेळेवर व्हॉट्सॲप रिमाइंडर देतात व घरपोच सेवा देतात.", author: "स्नेहा कुलकर्णी", role: "LIC पॉलिसीधारक" },
+        hi: { text: "हमने अपने परिवार के लिए LIC जीवन आनंद और चाइल्ड प्लान दिनकर जी से लिए। वे समय पर रिमाइंडर भेजते हैं और घर बैठे पूरी सेवा देते हैं।", author: "स्नेहा कुलकर्णी", role: "LIC पॉलिसीधारक" }
+      },
+      {
+        en: { text: "He revived my 3-year-old lapsed LIC policy in just a few days and also guided my brother on buying an NA plot. Truly dependable advisor.", author: "Rajesh Patil", role: "Plot Investor & LIC Client" },
+        mr: { text: "त्यांनी माझी ३ वर्षे बंद पडलेली LIC पॉलिसी काही दिवसांत चालू करून दिली आणि माझ्या भावाला NA प्लॉट घेण्यासाठीही योग्य मार्गदर्शन केले.", author: "राजेश पाटील", role: "प्लॉट गुंतवणूकदार व LIC ग्राहक" },
+        hi: { text: "उन्होंने मेरी 3 साल से बंद LIC पॉलिसी कुछ ही दिनों में चालू करवा दी और मेरे भाई को NA प्लॉट लेने में सही मार्गदर्शन दिया।", author: "राजेश पाटील", role: "प्लॉट इन्वेस्टर व LIC ग्राहक" }
+      }
+    ];
+
+    const I18N = {
+      en: {
+        brandName: "Dinkar Properties & LIC",
+        brandSub: "Real Estate & Life Insurance",
+        navServices: "Services", navProps: "Properties", navLic: "LIC Plans", navCalc: "Calculator", navContact: "Contact",
+        heroBadge: "★ Trusted Property & Authorized LIC Advisor",
+        heroTitle: "Find Your Dream Home & <span>Secure Your Family's Future</span>",
+        heroDesc: "One trusted advisor for verified 1BHK/2BHK/3BHK flats, residential plots, commercial spaces, and tailored LIC life insurance, child education & retirement plans.",
+        ctaProps: "Explore Properties", ctaLic: "Explore LIC Plans", ctaWa: "WhatsApp Consultation",
+        trust1: "✓ Verified Legal Properties", trust2: "✓ 100% LIC Claim & Renewal Support", trust3: "✓ Free Home Loan Guidance",
+        advisorTag: "Personal Doorstep Service",
+        advisorName: "Dinkar — Property & LIC Consultant",
+        advisorSub: "Honest guidance for buying/selling properties and securing lifelong financial protection with LIC of India.",
+        directCall: "Direct Call / WhatsApp", bookFree: "Book Free Call",
+        stat1: "Happy Families Served", stat2: "Properties Delivered", stat3: "Claim & Paperwork Support", stat4: "WhatsApp Assistance",
+        srvEyebrow: "Two Pillars of Wealth & Security",
+        srvTitle: "Complete Real Estate & LIC Solutions Under One Roof",
+        srvDesc: "Whether you are buying your first flat, investing in a plot, or planning your child's future with LIC — get transparent, end-to-end support.",
+        pillRe: "Real Estate Advisory", rePillarTitle: "Flats, Plots & Commercial Properties",
+        rePillarDesc: "Verified residential and commercial options matched to your budget, location preference, and investment goals.",
+        reLi1: "1BHK, 2BHK & 3BHK Ready & Under-Construction Flats",
+        reLi2: "Clear-Title NA Plots, Row Houses & Independent Villas",
+        reLi3: "Shops, Offices & High-Return Rental Investments",
+        reLi4: "Site Visits, Price Negotiation & Bank Home Loan Support",
+        rePillarBtn: "View Featured Properties →",
+        pillLic: "LIC Life Insurance", licPillarTitle: "LIC Policies, Renewals & Claim Care",
+        licPillarDesc: "Guaranteed savings, lifelong protection, tax benefits under Section 80C, and prompt doorstep servicing for every policyholder.",
+        licLi1: "Endowment, Money-Back & Whole-Life LIC Plans",
+        licLi2: "Child Higher Education, Marriage & Retirement Pensions",
+        licLi3: "High-Cover Term Insurance & Tax-Saving Investments",
+        licLi4: "Lapsed Policy Revival, Nomination, Loan & Claim Settlement",
+        licPillarBtn: "Explore Popular LIC Plans →",
+        propEyebrow: "Featured Real Estate", propTitle: "Handpicked Flats, Plots & Commercial Spaces",
+        propDesc: "Book a free guided site visit directly on WhatsApp. Custom options available for every budget.",
+        pfAll: "All Properties", pfFlat: "Flats (2BHK/3BHK)", pfPlot: "Plots & Villas", pfComm: "Commercial",
+        btnVisit: "Book Site Visit on WhatsApp",
+        licEyebrow: "LIC of India Plans", licTitle: "Best-Selling LIC Insurance & Savings Plans",
+        licDesc: "Get a free personalized benefit illustration based on your age, income, and family goals.",
+        btnQuote: "Get Free LIC Quote on WhatsApp",
+        calcEyebrow: "Smart Planning Tools", calcTitle: "Home Loan EMI & Savings Estimator",
+        calcDesc: "Estimate your monthly home loan EMI or monthly LIC savings goal in seconds and request an exact plan on WhatsApp.",
+        ctabEmi: "Home Loan EMI", ctabLic: "LIC Goal Estimator",
+        emiLoanAmt: "Loan Amount", emiRate: "Interest Rate (% p.a.)", emiTenure: "Loan Tenure (Years)",
+        emiMonthly: "Estimated Monthly EMI", emiPrincipal: "Principal", emiInterest: "Total Interest", emiBtnWa: "Get Best Loan & Flat Options",
+        licMonthlySave: "Monthly Savings Budget", licTerm: "Policy Term (Years)",
+        licCalcNote: "*Indicative estimate for planning. Actual maturity depends on chosen LIC plan, age, and declared bonuses.",
+        licEstCorpus: "Indicative Maturity Value", licTotalPaid: "Total Deposit", licEstBonus: "Indicative Gain", licBtnWa: "Get Official LIC Chart on WhatsApp",
+        whyEyebrow: "Why Clients Trust Us", whyTitle: "Transparent Advice. Lifelong Service.",
+        w1Title: "100% Verified Deals", w1Desc: "Clear-title properties with complete documentation check and zero hidden surprises.",
+        w2Title: "Doorstep LIC Support", w2Desc: "Timely premium reminders, policy revival, nominee updates, and dedicated claim settlement.",
+        w3Title: "Honest Negotiation", w3Desc: "Direct builder & owner connects to secure the right price and best payment plan.",
+        w4Title: "Always Reachable", w4Desc: "Quick response on call or WhatsApp in Marathi, Hindi, and English whenever you need help.",
+        testiEyebrow: "Client Stories", testiTitle: "What Our Clients Say",
+        cntEyebrow: "Get In Touch", cntTitle: "Schedule a Free Consultation with Dinkar",
+        cntDesc: "Looking for a flat, plot, or the right LIC plan for your family? Call directly or send your requirement on WhatsApp.",
+        cntPhoneLbl: "Call / WhatsApp", cntHoursLbl: "Consultation Hours", cntHoursVal: "Mon – Sun: 9:00 AM – 8:30 PM",
+        cntLangLbl: "Languages Spoken", cntWaDirect: "Chat Directly on WhatsApp",
+        formTitle: "Send Your Requirement", formSub: "Fill this quick form — it will open WhatsApp with your details ready to send to Dinkar.",
+        fNameLbl: "Your Name *", fPhoneLbl: "Mobile Number *", fServiceLbl: "Looking For *", fBudgetLbl: "Budget / Monthly Saving",
+        fMsgLbl: "Message / Preferred Location", fSubmitBtn: "Send Inquiry on WhatsApp →",
+        footerDesc: "Trusted partner for residential & commercial real estate deals and authorized LIC life insurance advisory.",
+        footerLinks: "Quick Links", footerSrv: "Core Services",
+        mobCall: "📞 Call Dinkar", mobWa: "💬 WhatsApp",
+        disclaimer: "© 2026 Dinkar Properties & LIC. Insurance is the subject matter of solicitation. LIC plan benefits are subject to policy terms & conditions of Life Insurance Corporation of India. Property availability and prices are subject to change; please verify all documents prior to transaction."
+      },
+      mr: {
+        brandName: "दिनकर प्रॉपर्टीज व LIC",
+        brandSub: "रिअल इस्टेट व जीवन विमा सल्लागार",
+        navServices: "सेवा", navProps: "प्रॉपर्टीज", navLic: "LIC प्लॅन्स", navCalc: "कॅल्क्युलेटर", navContact: "संपर्क",
+        heroBadge: "★ विश्वासार्ह प्रॉपर्टी व अधिकृत LIC सल्लागार",
+        heroTitle: "तुमचे स्वप्नातील घर शोधा आणि <span>कुटुंबाचे भविष्य सुरक्षित करा</span>",
+        heroDesc: "विश्वासार्ह 1BHK/2BHK/3BHK फ्लॅट्स, NA प्लॉट्स, कमर्शियल दुकाने आणि LIC जीवन विमा, मुलांचे शिक्षण व पेन्शन प्लॅन्ससाठी एकच खात्रीशीर सल्लागार.",
+        ctaProps: "प्रॉपर्टीज पहा", ctaLic: "LIC प्लॅन्स पहा", ctaWa: "व्हॉट्सॲप सल्ला घ्या",
+        trust1: "✓ क्लियर-टायटल प्रॉपर्टीज", trust2: "✓ १००% LIC क्लेम व रिन्यूअल सेवा", trust3: "✓ मोफत होम लोन मार्गदर्शन",
+        advisorTag: "घरपोच वैयक्तिक सेवा",
+        advisorName: "दिनकर — प्रॉपर्टी व LIC सल्लागार",
+        advisorSub: "प्रॉपर्टी खरेदी-विक्री आणि भारतीय जीवन विमा निगम (LIC) द्वारे कुटुंबाच्या आर्थिक सुरक्षेसाठी प्रामाणिक मार्गदर्शन.",
+        directCall: "थेट कॉल / व्हॉट्सॲप", bookFree: "मोफत कॉल बुक करा",
+        stat1: "समाधानी कुटुंबे", stat2: "यशस्वी प्रॉपर्टी व्यवहार", stat3: "क्लेम व कागदपत्र सहकार्य", stat4: "व्हॉट्सॲप सहाय्य",
+        srvEyebrow: "संपत्ती आणि सुरक्षेचे दोन आधारस्तंभ",
+        srvTitle: "रिअल इस्टेट आणि LIC चे सर्व उपाय एकाच छताखाली",
+        srvDesc: "पहिले घर घ्यायचे असो, प्लॉटमध्ये गुंतवणूक करायची असो किंवा मुलांच्या भविष्यासाठी LIC प्लॅन — संपूर्ण पारदर्शक सेवा मिळवा.",
+        pillRe: "रिअल इस्टेट सल्ला", rePillarTitle: "फ्लॅट्स, प्लॉट्स व कमर्शियल प्रॉपर्टीज",
+        rePillarDesc: "तुमच्या बजेट, पसंतीचे लोकेशन आणि गुंतवणूक उद्दिष्टांनुसार खात्रीशीर प्रॉपर्टी पर्याय.",
+        reLi1: "1BHK, 2BHK व 3BHK रेडी आणि नवीन फ्लॅट्स",
+        reLi2: "क्लियर-टायटल NA प्लॉट्स, रो-हाऊस व स्वतंत्र बंगले",
+        reLi3: "दुकाने, ऑफिसेस आणि उत्तम भाडे उत्पन्न देणाऱ्या प्रॉपर्टीज",
+        reLi4: "साईट व्हिजिट, योग्य किंमत वाटाघाटी व बँक होम लोन मदत",
+        rePillarBtn: "उपलब्ध प्रॉपर्टीज पहा →",
+        pillLic: "LIC जीवन विमा", licPillarTitle: "LIC पॉलिसी, रिन्यूअल व क्लेम सेवा",
+        licPillarDesc: "हमी बचत, आजीवन विमा संरक्षण, कलम 80C अंतर्गत कर सवलत आणि प्रत्येक पॉलिसीधारकास तत्पर घरपोच सेवा.",
+        licLi1: "एंडोमेंट, मनी-बॅक आणि आजीवन LIC प्लॅन्स",
+        licLi2: "मुलांचे उच्च शिक्षण, विवाह व निवृत्ती पेन्शन योजना",
+        licLi3: "उच्च कव्हर टर्म इन्शुरन्स व टॅक्स-सेव्हिंग गुंतवणूक",
+        licLi4: "बंद पॉलिसी चालू करणे, नॉमिनी बदल, कर्ज व क्लेम सेटलमेंट",
+        licPillarBtn: "लोकप्रिय LIC प्लॅन्स पहा →",
+        propEyebrow: "निवडक प्रॉपर्टीज", propTitle: "खात्रीशीर फ्लॅट्स, NA प्लॉट्स व कमर्शियल जागा",
+        propDesc: "थेट व्हॉट्सॲपवर मोफत साईट व्हिजिट बुक करा. प्रत्येक बजेटनुसार पर्याय उपलब्ध.",
+        pfAll: "सर्व प्रॉपर्टीज", pfFlat: "फ्लॅट्स (2BHK/3BHK)", pfPlot: "प्लॉट्स व बंगले", pfComm: "कमर्शियल",
+        btnVisit: "व्हॉट्सॲपवर साईट व्हिजिट बुक करा",
+        licEyebrow: "भारतीय जीवन विमा (LIC)", licTitle: "सर्वाधिक लोकप्रिय LIC विमा व बचत प्लॅन्स",
+        licDesc: "तुमचे वय, उत्पन्न आणि कुटुंबाच्या गरजेनुसार मोफत LIC प्लॅन चार्ट मिळवा.",
+        btnQuote: "व्हॉट्सॲपवर मोफत कोटेशन मिळवा",
+        calcEyebrow: "स्मार्ट नियोजन साधने", calcTitle: "होम लोन EMI आणि बचत कॅल्क्युलेटर",
+        calcDesc: "तुमचा मासिक होम लोन हप्ता किंवा LIC बचतीचा अंदाज काही सेकंदांत पहा आणि व्हॉट्सॲपवर अधिकृत चार्ट मागवा.",
+        ctabEmi: "होम लोन EMI", ctabLic: "LIC बचत अंदाज",
+        emiLoanAmt: "कर्जाची रक्कम", emiRate: "व्याजदर (% वार्षिक)", emiTenure: "कर्जाचा कालावधी (वर्षे)",
+        emiMonthly: "अंदाजित मासिक EMI", emiPrincipal: "मुद्दल रक्कम", emiInterest: "एकूण व्याज", emiBtnWa: "सर्वोत्तम लोन व फ्लॅट पर्याय मिळवा",
+        licMonthlySave: "मासिक बचत बजेट", licTerm: "पॉलिसी कालावधी (वर्षे)",
+        licCalcNote: "*हा केवळ नियोजनासाठी अंदाजित आकडा आहे. प्रत्यक्ष परतावा निवडलेला LIC प्लॅन, वय आणि बोनसवर अवलंबून असतो.",
+        licEstCorpus: "अंदाजित मॅच्युरिटी रक्कम", licTotalPaid: "एकूण भरणा", licEstBonus: "अंदाजित फायदा", licBtnWa: "अधिकृत LIC चार्ट व्हॉट्सॲपवर मिळवा",
+        whyEyebrow: "ग्राहक आमच्यावर विश्वास का ठेवतात", whyTitle: "पारदर्शक सल्ला. आजीवन सेवा.",
+        w1Title: "१००% खात्रीशीर व्यवहार", w1Desc: "कागदपत्रांची पूर्ण पडताळणी आणि कोणतेही छुपे शुल्क न घेता स्वच्छ व्यवहार.",
+        w2Title: "घरपोच LIC सेवा", w2Desc: "वेळेवर प्रीमियम रिमाइंडर, पॉलिसी रिवाइवल आणि क्लेम सेटलमेंटसाठी पूर्ण मदत.",
+        w3Title: "प्रामाणिक मार्गदर्शन", w3Desc: "बिल्डर व मालकांशी थेट संपर्क साधून योग्य दर आणि सोयीस्कर पेमेंट प्लॅन.",
+        w4Title: "सदैव उपलब्ध", w4Desc: "मराठी, हिंदी व इंग्रजी भाषेत कॉल किंवा व्हॉट्सॲपवर त्वरित प्रतिसाद.",
+        testiEyebrow: "ग्राहकांचे अनुभव", testiTitle: "आमचे ग्राहक काय म्हणतात",
+        cntEyebrow: "संपर्क साधा", cntTitle: "दिनकर सरांसोबत मोफत सल्लामसलत बुक करा",
+        cntDesc: "फ्लॅट, प्लॉट किंवा कुटुंबासाठी योग्य LIC प्लॅन शोधत आहात? थेट कॉल करा किंवा व्हॉट्सॲपवर संदेश पाठवा.",
+        cntPhoneLbl: "कॉल / व्हॉट्सॲप", cntHoursLbl: "संपर्क वेळ", cntHoursVal: "सोम – रवि: सकाळी ९:०० ते रात्री ८:३०",
+        cntLangLbl: "उपलब्ध भाषा", cntWaDirect: "थेट व्हॉट्सॲपवर चॅट करा",
+        formTitle: "तुमची गरज पाठवा", formSub: "हा छोटा फॉर्म भरा — तुमची माहिती थेट दिनकर सरांच्या व्हॉट्सॲपवर पाठवण्यासाठी तयार होईल.",
+        fNameLbl: "तुमचे नाव *", fPhoneLbl: "मोबाईल नंबर *", fServiceLbl: "कोणती सेवा हवी आहे? *", fBudgetLbl: "बजेट / मासिक बचत",
+        fMsgLbl: "संदेश / पसंतीचे लोकेशन", fSubmitBtn: "व्हॉट्सॲपवर चौकशी पाठवा →",
+        footerDesc: "निवासी व व्यावसायिक रिअल इस्टेट व्यवहार आणि अधिकृत LIC जीवन विमा सल्ल्यासाठी विश्वासार्ह भागीदार.",
+        footerLinks: "महत्त्वाचे दुवे", footerSrv: "प्रमुख सेवा",
+        mobCall: "📞 कॉल करा", mobWa: "💬 व्हॉट्सॲप",
+        disclaimer: "© 2026 दिनकर प्रॉपर्टीज व LIC. विमा हा आवाहनाचा विषय आहे. LIC प्लॅनचे लाभ भारतीय जीवन विमा निगमच्या अटी व शर्तींच्या अधीन आहेत. प्रॉपर्टीचे दर व उपलब्धता बदलू शकते."
+      },
+      hi: {
+        brandName: "दिनकर प्रॉपर्टीज एवं LIC",
+        brandSub: "रियल एस्टेट व जीवन बीमा सलाहकार",
+        navServices: "सेवाएं", navProps: "प्रॉपर्टीज", navLic: "LIC प्लान्स", navCalc: "कैलकुलेटर", navContact: "संपर्क",
+        heroBadge: "★ विश्वसनीय प्रॉपर्टी एवं अधिकृत LIC सलाहकार",
+        heroTitle: "अपना सपनों का घर चुनें और <span>परिवार का भविष्य सुरक्षित करें</span>",
+        heroDesc: "वेरिफाइड 1BHK/2BHK/3BHK फ्लैट्स, NA प्लॉट्स, कमर्शियल स्पेस और LIC जीवन बीमा, चाइल्ड एजुकेशन व रिटायरमेंट प्लान्स के लिए एक विश्वसनीय सलाहकार।",
+        ctaProps: "प्रॉपर्टीज देखें", ctaLic: "LIC प्लान्स देखें", ctaWa: "व्हाट्सएप पर सलाह लें",
+        trust1: "✓ क्लियर-टाइटल प्रॉपर्टीज", trust2: "✓ 100% LIC क्लेम व रिन्यूअल सहायता", trust3: "✓ मुफ्त होम लोन मार्गदर्शन",
+        advisorTag: "पर्सनल डोरस्टेप सर्विस",
+        advisorName: "दिनकर — प्रॉपर्टी एवं LIC सलाहकार",
+        advisorSub: "प्रॉपर्टी खरीदने-बेचने और भारतीय जीवन बीमा निगम (LIC) के माध्यम से आजीवन सुरक्षा हेतु ईमानदार मार्गदर्शन।",
+        directCall: "डायरेक्ट कॉल / व्हाट्सएप", bookFree: "फ्री कॉल बुक करें",
+        stat1: "संतुष्ट परिवार", stat2: "प्रॉपर्टी डील पूर्ण", stat3: "क्लेम व पेपरवर्क सहायता", stat4: "व्हाट्सएप सपोर्ट",
+        srvEyebrow: "संपत्ति और सुरक्षा के दो स्तंभ",
+        srvTitle: "रियल एस्टेट और LIC के सभी समाधान एक ही छत के नीचे",
+        srvDesc: "चाहे आप पहला फ्लैट खरीद रहे हों, प्लॉट में निवेश कर रहे हों या बच्चों के भविष्य के लिए LIC प्लान — पाएं पूरी पारदर्शी सेवा।",
+        pillRe: "रियल एस्टेट सलाह", rePillarTitle: "फ्लैट्स, प्लॉट्स व कमर्शियल प्रॉपर्टीज",
+        rePillarDesc: "आपके बजट, पसंदीदा लोकेशन और निवेश लक्ष्यों के अनुसार वेरिफाइड प्रॉपर्टी विकल्प।",
+        reLi1: "1BHK, 2BHK व 3BHK रेडी और अंडर-कंस्ट्रक्शन फ्लैट्स",
+        reLi2: "क्लियर-टाइटल NA प्लॉट्स, रो-हाउस व स्वतंत्र विला",
+        reLi3: "दुकानें, ऑफिस और अच्छे किराए वाली कमर्शियल प्रॉपर्टीज",
+        reLi4: "साइट विजिट, सही रेट नेगोशिएशन व बैंक होम लोन सहायता",
+        rePillarBtn: "उपलब्ध प्रॉपर्टीज देखें →",
+        pillLic: "LIC जीवन बीमा", licPillarTitle: "LIC पॉलिसी, रिन्यूअल व क्लेम केयर",
+        licPillarDesc: "गारंटीड बचत, आजीवन सुरक्षा, धारा 80C के तहत टैक्स लाभ और हर पॉलिसीधारक के लिए तत्पर डोरस्टेप सेवा।",
+        licLi1: "एंडोमेंट, मनी-बैक और होल-लाइफ LIC प्लान्स",
+        licLi2: "बच्चों की उच्च शिक्षा, विवाह व रिटायरमेंट पेंशन योजनाएं",
+        licLi3: "हाई-कवर टर्म इंश्योरेंस व टैक्स-सेविंग निवेश",
+        licLi4: "बंद पॉलिसी चालू करवाना, नॉमिनी अपडेट, लोन व क्लेम सेटलमेंट",
+        licPillarBtn: "लोकप्रिय LIC प्लान्स देखें →",
+        propEyebrow: "प्रमुख प्रॉपर्टीज", propTitle: "चुनिंदा फ्लैट्स, प्लॉट्स व कमर्शियल स्पेस",
+        propDesc: "सीधे व्हाट्सएप पर मुफ्त साइट विजिट बुक करें। हर बजट के अनुसार विकल्प उपलब्ध।",
+        pfAll: "सभी प्रॉपर्टीज", pfFlat: "फ्लैट्स (2BHK/3BHK)", pfPlot: "प्लॉट्स व विला", pfComm: "कमर्शियल",
+        btnVisit: "व्हाट्सएप पर साइट विजिट बुक करें",
+        licEyebrow: "भारतीय जीवन बीमा (LIC)", licTitle: "सबसे लोकप्रिय LIC बीमा व बचत प्लान्स",
+        licDesc: "अपनी उम्र, आय और पारिवारिक लक्ष्यों के अनुसार मुफ्त LIC प्लान चार्ट पाएं।",
+        btnQuote: "व्हाट्सएप पर मुफ्त कोटेशन पाएं",
+        calcEyebrow: "स्मार्ट प्लानिंग टूल्स", calcTitle: "होम लोन EMI और बचत कैलकुलेटर",
+        calcDesc: "कुछ ही सेकंड में मासिक होम लोन EMI या LIC बचत का अनुमान लगाएं और व्हाट्सएप पर आधिकारिक चार्ट मंगवाएं।",
+        ctabEmi: "होम लोन EMI", ctabLic: "LIC बचत अनुमान",
+        emiLoanAmt: "लोन राशि", emiRate: "ब्याज दर (% वार्षिक)", emiTenure: "लोन अवधि (वर्ष)",
+        emiMonthly: "अनुमानित मासिक EMI", emiPrincipal: "मूलधन", emiInterest: "कुल ब्याज", emiBtnWa: "बेस्ट लोन व फ्लैट विकल्प पाएं",
+        licMonthlySave: "मासिक बचत बजट", licTerm: "पॉलिसी अवधि (वर्ष)",
+        licCalcNote: "*यह केवल योजना के लिए अनुमानित राशि है। वास्तविक मैच्योरिटी चुने गए LIC प्लान, आयु व बोनस पर निर्भर करती है।",
+        licEstCorpus: "अनुमानित मैच्योरिटी राशि", licTotalPaid: "कुल जमा", licEstBonus: "अनुमानित लाभ", licBtnWa: "आधिकारिक LIC चार्ट व्हाट्सएप पर पाएं",
+        whyEyebrow: "ग्राहक हम पर भरोसा क्यों करते हैं", whyTitle: "पारदर्शी सलाह। आजीवन सेवा।",
+        w1Title: "100% वेरिफाइड डील्स", w1Desc: "कागजातों की पूरी जांच और बिना किसी छिपे शुल्क के साफ-सुथरे व्यवहार।",
+        w2Title: "डोरस्टेप LIC सपोर्ट", w2Desc: "समय पर प्रीमियम रिमाइंडर, पॉलिसी रिवाइवल और क्लेम सेटलमेंट में पूरा सहयोग।",
+        w3Title: "ईमानदार नेगोशिएशन", w3Desc: "बिल्डर व मालिक से सीधा संपर्क कर सही कीमत और बेहतर पेमेंट प्लान।",
+        w4Title: "हमेशा उपलब्ध", w4Desc: "मराठी, हिंदी और इंग्लिश में कॉल या व्हाट्सएप पर तुरंत रिस्पॉन्स।",
+        testiEyebrow: "ग्राहकों के अनुभव", testiTitle: "हमारे ग्राहक क्या कहते हैं",
+        cntEyebrow: "संपर्क करें", cntTitle: "दिनकर जी के साथ मुफ्त कंसल्टेशन बुक करें",
+        cntDesc: "फ्लैट, प्लॉट या परिवार के लिए सही LIC प्लान ढूंढ रहे हैं? सीधे कॉल करें या व्हाट्सएप पर मैसेज भेजें।",
+        cntPhoneLbl: "कॉल / व्हाट्सएप", cntHoursLbl: "संपर्क समय", cntHoursVal: "सोम – रवि: सुबह 9:00 से रात 8:30",
+        cntLangLbl: "उपलब्ध भाषाएं", cntWaDirect: "सीधे व्हाट्सएप पर चैट करें",
+        formTitle: "अपनी आवश्यकता भेजें", formSub: "यह छोटा फॉर्म भरें — आपकी जानकारी सीधे दिनकर जी के व्हाट्सएप पर भेजने के लिए तैयार हो जाएगी।",
+        fNameLbl: "आपका नाम *", fPhoneLbl: "मोबाईल नंबर *", fServiceLbl: "किस सेवा की आवश्यकता है? *", fBudgetLbl: "बजट / मासिक बचत",
+        fMsgLbl: "संदेश / पसंदीदा लोकेशन", fSubmitBtn: "व्हाट्सएप पर पूछताछ भेजें →",
+        footerDesc: "रेजिडेंशियल व कमर्शियल रियल एस्टेट डील और अधिकृत LIC जीवन बीमा सलाह के लिए विश्वसनीय पार्टनर।",
+        footerLinks: "क्विक लिंक्स", footerSrv: "प्रमुख सेवाएं",
+        mobCall: "📞 कॉल करें", mobWa: "💬 व्हाट्सएप",
+        disclaimer: "© 2026 दिनकर प्रॉपर्टीज एवं LIC। बीमा आग्रह की विषय-वस्तु है। LIC प्लान के लाभ भारतीय जीवन बीमा निगम के नियमों व शर्तों के अधीन हैं। प्रॉपर्टी की कीमतें व उपलब्धता परिवर्तनशील हैं।"
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      ['en', 'mr', 'hi'].forEach(l => {
+        document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key === 'heroTitle') el.innerHTML = t(key);
+        else el.textContent = t(key);
+      });
+
+      renderProperties();
+      renderLICPlans();
+      renderTestimonials();
+      calcEMI();
+      calcLIC();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    function filterProps(cat, btn) {
+      currentPropFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProperties();
+    }
+
+    function renderProperties() {
+      const list = currentPropFilter === 'all'
+        ? PROPERTIES
+        : PROPERTIES.filter(p => p.cat === currentPropFilter);
+
+      document.getElementById('propertiesGrid').innerHTML = list.map(p => {
+        const d = p[currentLang] || p.en;
+        const waMsg = `Namaste Dinkar ji, I am interested in "${d.title}" (${p.price}). Please share details and site visit timing.`;
+        return `
+          <div class="prop-card">
+            <div class="prop-img">
+              <img src="${p.img}" alt="${d.title}" loading="lazy" onerror="this.style.display='none'" />
+              <span class="prop-badge">${d.badge}</span>
+              <span class="prop-price">${p.price}</span>
+            </div>
+            <div class="prop-body">
+              <div class="prop-title">${d.title}</div>
+              <div class="prop-loc">📍 ${d.loc}</div>
+              <div class="prop-specs">${d.specs.map(s => `<span>${s}</span>`).join('')}</div>
+              <a class="btn btn-wa" href="https://wa.me/${PHONE_WA}?text=${encodeURIComponent(waMsg)}" target="_blank">${t('btnVisit')}</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLICPlans() {
+      document.getElementById('licGrid').innerHTML = LIC_PLANS.map(plan => {
+        const d = plan[currentLang] || plan.en;
+        const waMsg = `Namaste Dinkar ji, please share a free benefit illustration and details for "${d.title}".`;
+        return `
+          <div class="lic-card">
+            <div class="lic-top-bar"></div>
+            <span class="lic-tag">${d.tag}</span>
+            <h3>${d.title}</h3>
+            <p>${d.desc}</p>
+            <ul class="lic-points">${d.pts.map(pt => `<li>${pt}</li>`).join('')}</ul>
+            <a class="btn btn-navy" href="https://wa.me/${PHONE_WA}?text=${encodeURIComponent(waMsg)}" target="_blank">${t('btnQuote')}</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTestimonials() {
+      document.getElementById('testiGrid').innerHTML = TESTIMONIALS.map(item => {
+        const d = item[currentLang] || item.en;
+        return `
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"${d.text}"</p>
+            <div class="testi-author">${d.author}</div>
+            <div class="testi-role">${d.role}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Calculators
+    function switchCalc(type) {
+      document.getElementById('ctab-emi').classList.toggle('active', type === 'emi');
+      document.getElementById('ctab-lic').classList.toggle('active', type === 'lic');
+      document.getElementById('calc-emi').style.display = type === 'emi' ? 'grid' : 'none';
+      document.getElementById('calc-lic').style.display = type === 'lic' ? 'grid' : 'none';
+    }
+
+    function calcEMI() {
+      const lakhs = Number(document.getElementById('emiAmt').value);
+      const rate = Number(document.getElementById('emiRate').value);
+      const years = Number(document.getElementById('emiYears').value);
+
+      const P = lakhs * 100000;
+      const r = rate / 12 / 100;
+      const n = years * 12;
+      const emi = Math.round((P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+      const totalPay = emi * n;
+      const interest = totalPay - P;
+
+      document.getElementById('emiAmtVal').textContent = `₹${lakhs} Lakh`;
+      document.getElementById('emiRateVal').textContent = `${rate}%`;
+      document.getElementById('emiYearsVal').textContent = `${years} Yrs`;
+      document.getElementById('emiMonthlyVal').textContent = `₹${emi.toLocaleString('en-IN')}`;
+      document.getElementById('emiPrincipalVal').textContent = `₹${P.toLocaleString('en-IN')}`;
+      document.getElementById('emiInterestVal').textContent = `₹${interest.toLocaleString('en-IN')}`;
+    }
+
+    function sendEmiToWA() {
+      const lakhs = document.getElementById('emiAmt').value;
+      const years = document.getElementById('emiYears').value;
+      const emi = document.getElementById('emiMonthlyVal').textContent;
+      const msg = `Namaste Dinkar ji, I checked the Home Loan EMI Calculator for ₹${lakhs} Lakh (${years} yrs, EMI ~${emi}). Please share suitable property & home loan options.`;
+      window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function calcLIC() {
+      const monthly = Number(document.getElementById('licSave').value);
+      const term = Number(document.getElementById('licTerm').value);
+      const totalDeposit = monthly * 12 * term;
+      // Indicative 6.2% compounding estimate for illustration
+      const r = 0.062 / 12;
+      const n = term * 12;
+      const estMaturity = Math.round(monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+      const gain = estMaturity - totalDeposit;
+
+      document.getElementById('licSaveVal').textContent = `₹${monthly.toLocaleString('en-IN')} / mo`;
+      document.getElementById('licTermVal').textContent = `${term} Yrs`;
+      document.getElementById('licMaturityVal').textContent = `₹${(estMaturity / 100000).toFixed(1)} Lakh`;
+      document.getElementById('licDepositVal').textContent = `₹${totalDeposit.toLocaleString('en-IN')}`;
+      document.getElementById('licGainVal').textContent = `₹${gain.toLocaleString('en-IN')}`;
+    }
+
+    function sendLicCalcToWA() {
+      const monthly = document.getElementById('licSave').value;
+      const term = document.getElementById('licTerm').value;
+      const msg = `Namaste Dinkar ji, I want to save around ₹${Number(monthly).toLocaleString('en-IN')}/month for ${term} years in LIC. Please share the official LIC plan benefit chart.`;
+      window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const phone = document.getElementById('qPhone').value.trim();
+      const service = document.getElementById('qService').value;
+      const budget = document.getElementById('qBudget').value.trim() || 'Not specified';
+      const note = document.getElementById('qMsg').value.trim() || 'Please call me back.';
+
+      const msg =
+        `Namaste Dinkar ji,\n` +
+        `*New Website Inquiry*\n` +
+        `Name: ${name}\n` +
+        `Mobile: ${phone}\n` +
+        `Service: ${service}\n` +
+        `Budget: ${budget}\n` +
+        `Message: ${note}`;
+
+      window.open(`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Init
+    setLang('en');
+  </script>
+</body>
+</html>
